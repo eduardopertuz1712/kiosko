@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Kiosko Digital - Pasa bocas, gaseosas, dulces y más para tu consumo diario">
+    <title>Inicio | MEVB</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Roboto:wght@300;400;500;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body class="client-body">
+    <header id="nav" class="client-header">
+        <div class="header-content">
+            <div class="logo">
+                <h1><a href="#">MEVB</a></h1>
+                <p class="tagline">Tu Tienda de Confianza</p>
+            </div>
+            <div class="user-actions">
+                <div class="search-box input-with-icon">
+                    <i class="fas fa-search"></i>
+                    <input type="text" placeholder="Buscar productos...">
+                </div>
+                <a href="#" id="cart-icon" class="cart-btn">
+                    <i class="fas fa-shopping-cart"></i>
+                    <span id="cart-count" class="cart-count">0</span>
+                </a>
+                <a href="login" id="login-btn" class="btn btn-outline">Sing in</a>
+                <a href="register" id="register-btn" class="btn btn-outline">Sing up</a>
+                <a href="logout" id="logout-btn" class="btn btn-outline">Log out</a>
+            </div>
+        </div>
+    </header>
+    <main class="client-main">
+        <section class="hero-banner">
+            <div class="hero-content">
+                <h2>Bienvenido a MEVB</h2>
+                <p>Tu kiosko digital de confianza para pasabocas, gaseosas, dulces y más.</p>
+            </div>
+        </section>
+        <section id="products-section" class="products-section container">
+            <div class="section-header">
+                <h2>Nuestros Productos</h2>
+                <div class="filter-controls"></div>
+            </div>
+            <div class="product-grid" id="product-grid"></div>
+        </section>
+    </main>
+    <footer class="client-footer">
+        <div class="footer-content container">
+            <div class="footer-section about">
+                <h3>Sobre Nosotros</h3>
+                <p>MEVB es tu tienda digital de confianza para productos de consumo rápido. Calidad y rapidez a tu alcance.</p>
+            </div>
+            <div class="footer-section links">
+                <h3>Enlaces Rápidos</h3>
+                <ul>
+                    <li><a href="#">Inicio</a></li>
+                    <li><a href="#products-section">Productos</a></li>
+                    <li><a href="#contact">Contacto</a></li>
+                </ul>
+            </div>
+            <div id="contact" class="footer-section contact">
+                <h3>Contacto</h3>
+                <p><i class="fas fa-map-marker-alt"></i>Cra. 13, Suroccidente, Barranquilla, Atlántico</p>
+                <p><i class="fas fa-phone"></i> +56 456 7890</p>
+                <p><i class="fas fa-envelope"></i> info@mevb.com</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2025 MEVB. Todos los derechos reservados.</p>
+        </div>
+    </footer>
+    <div class="modal" id="cart-modal">
+        <div class="modal-content login-container">
+            <span class="close" data-modal="cart-modal">&times;</span>
+            <h2>Tu Carrito</h2>
+            <div id="cart-items"></div>
+            <div class="cart-summary">
+                <div class="cart-total">
+                    <p class="total">Total: <span>$<span id="cart-total">0.00</span></span></p>
+                </div>
+                <button id="checkout-btn" class="login-button">Finalizar Compra</button>
+                <a href="#products-section" class="continue-shopping">Seguir comprando</a>
+            </div>
+        </div>
+    </div>
+    <div class="toast" id="toast"></div>
+    <script type="module" src="{{ url_for('static', filename='js/client.js') }}"></script>
+    <script src="{{ url_for('static', filename='js/sessionStatus.js') }}"></script>
+</body>
+</html>
